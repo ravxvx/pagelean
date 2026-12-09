@@ -31,7 +31,7 @@ jobs:
 
       - name: Check that the tag matches the plugin version
         run: |
-          grep -q "Version: ${VERSION}$" pagelean.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
+          grep -Eq "Version:[[:space:]]+${VERSION}$" pagelean.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
           grep -q "Stable tag: ${VERSION}$" readme.txt || { echo "readme.txt Stable tag is not ${VERSION}"; exit 1; }
 
       - name: Deploy to WordPress.org SVN
