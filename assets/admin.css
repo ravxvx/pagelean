@@ -1,0 +1,35 @@
+.pagelean-title { display: flex; align-items: center; gap: 8px; }
+.pagelean-title .dashicons { color: #0e7c66; font-size: 28px; width: 28px; height: 28px; }
+.pagelean-body { max-width: 1200px; }
+.pagelean-intro { font-size: 14px; max-width: 880px; }
+.pagelean-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+.pagelean-card { background: #fff; border: 1px solid #dcdcde; border-left: 4px solid #8c8f94; border-radius: 4px; padding: 14px 16px; }
+.pagelean-card.is-good { border-left-color: #0e7c66; }
+.pagelean-card.is-warn { border-left-color: #b26200; }
+.pagelean-card.is-bad { border-left-color: #b32d2e; }
+.pagelean-card-label { color: #50575e; font-size: 13px; }
+.pagelean-card-value { font-size: 24px; font-weight: 600; margin: 4px 0; color: #1d2327; }
+.pagelean-card-note { color: #50575e; font-size: 12px; }
+.pagelean-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 4px; padding: 4px 18px 12px; margin: 16px 0; }
+.pagelean-panel h2 { font-size: 16px; }
+.pagelean-toggle { margin: 14px 0; }
+.pagelean-toggle .description { margin: 4px 0 0 24px; max-width: 760px; }
+.pagelean-warning { background: #fcf9e8; border-left: 4px solid #b26200; padding: 8px 12px; }
+.pagelean-table { margin-top: 8px; }
+.pagelean-table td { vertical-align: top; }
+.pagelean-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #f0f0f1; color: #1d2327; }
+.pagelean-badge.is-good { background: #e6f4f1; color: #0a5c4b; }
+.pagelean-badge.is-improve { background: #fcf0e3; color: #7a4300; }
+.pagelean-badge.is-unknown { background: #f0f0f1; color: #50575e; }
+.pagelean-findings { list-style: none; margin: 0; padding: 0; max-width: 900px; }
+.pagelean-findings li { background: #fff; border: 1px solid #dcdcde; border-left: 4px solid #8c8f94; padding: 8px 12px; margin: 0 0 6px; }
+.pagelean-findings li.is-bad { border-left-color: #b32d2e; }
+.pagelean-findings li.is-warn { border-left-color: #b26200; }
+.pagelean-findings li.is-good { border-left-color: #0e7c66; }
+.pagelean-better { color: #0a5c4b; font-weight: 600; }
+.pagelean-assets { margin: 14px 0; }
+.pagelean-assets summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.pagelean-url { word-break: break-all; font-family: monospace; font-size: 12px; }
+.pagelean-loading { font-style: italic; }
+.pagelean-steps li { font-size: 14px; }
+#pagelean-audit-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 18px; }
