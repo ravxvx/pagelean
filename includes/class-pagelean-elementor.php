@@ -134,6 +134,11 @@ class PageLean_Elementor {
 		}
 		$out = array();
 		foreach ( $types as $name => $widget ) {
+			// Only widgets a user can pick from the editor panel. Internal types
+			// ("common", floating buttons, link in bio…) are not listed.
+			if ( ! PageLean_Widgets::can_hide( $name ) || ( is_object( $widget ) && method_exists( $widget, 'show_in_panel' ) && ! $widget->show_in_panel() ) ) {
+				continue;
+			}
 			$title = $name;
 			if ( is_object( $widget ) && method_exists( $widget, 'get_title' ) ) {
 				$title = (string) $widget->get_title();
@@ -145,87 +150,120 @@ class PageLean_Elementor {
 	}
 
 	/**
-	 * Read Elementor performance-related settings that are stored in options.
-	 * Returns only facts read from the database; "null" means not set (Elementor default).
+	 * Read Elementor performance-related settings.
+	 * "value" is what is stored in the database (null = not set), "effective"
+	 * is what Elementor actually uses (its default when nothing is stored).
 	 *
 	 * @return array[] List of checks.
 	 */
 	public static function performance_settings() {
 		$checks = array(
 			array(
-				'option'   => 'elementor_css_print_method',
-				'label'    => __( 'CSS print method', 'pagelean' ),
-				'good'     => array( 'external' ),
-				'advice'   => __( 'External files can be cached by the browser. Elementor › Settings › Performance › CSS Print Method: External File.', 'pagelean' ),
-				'unset_ok' => true,
+				'option'  => 'elementor_css_print_method',
+				'label'   => __( 'CSS print method', 'pagelean' ),
+				'default' => 'external',
+				'good'    => array( 'external' ),
+				'advice'  => __( 'External files can be cached by the browser. Elementor › Settings › Performance › CSS Print Method: External File.', 'pagelean' ),
 			),
 			array(
-				'option'   => 'elementor_google_font',
-				'label'    => __( 'Google Fonts', 'pagelean' ),
-				'good'     => array( '0' ),
-				'advice'   => __( 'If your theme already provides fonts, turn off Google Fonts in Elementor › Settings › Advanced (or use the PageLean option).', 'pagelean' ),
-				'unset_ok' => false,
+				'option'  => 'elementor_google_font',
+				'label'   => __( 'Google Fonts', 'pagelean' ),
+				'default' => '1',
+				'good'    => array( '0' ),
+				'advice'  => __( 'If your theme already provides fonts, turn off Google Fonts in Elementor › Settings › Advanced (or use the PageLean option).', 'pagelean' ),
 			),
 			array(
-				'option'   => 'elementor_font_display',
-				'label'    => __( 'Google Fonts display', 'pagelean' ),
-				'good'     => array( 'swap', 'optional' ),
-				'advice'   => __( 'Use "swap" so text is visible while fonts load. Elementor › Settings › Advanced › Google Fonts Load.', 'pagelean' ),
-				'unset_ok' => false,
+				'option'  => 'elementor_font_display',
+				'label'   => __( 'Google Fonts display', 'pagelean' ),
+				'default' => 'auto',
+				'good'    => array( 'swap', 'optional' ),
+				'advice'  => __( 'Use "swap" so text is visible while fonts load. Elementor › Settings › Advanced › Google Fonts Load.', 'pagelean' ),
 			),
 			array(
-				'option'   => 'elementor_local_google_fonts',
-				'label'    => __( 'Load Google Fonts locally', 'pagelean' ),
-				'good'     => array( '1', 'yes' ),
-				'advice'   => __( 'Serving fonts from your own domain avoids an extra connection. Elementor › Settings › Performance › Load Google Fonts Locally.', 'pagelean' ),
-				'unset_ok' => false,
+				'option'  => 'elementor_local_google_fonts',
+				'label'   => __( 'Load Google Fonts locally', 'pagelean' ),
+				'default' => '0',
+				'good'    => array( '1', 'yes' ),
+				'advice'  => __( 'Serving fonts from your own domain avoids an extra connection. Elementor › Settings › Performance › Load Google Fonts Locally.', 'pagelean' ),
 			),
 			array(
-				'option'   => 'elementor_load_fa4_shim',
-				'label'    => __( 'Font Awesome 4 support', 'pagelean' ),
-				'good'     => array( '', 'no' ),
-				'advice'   => __( 'The Font Awesome 4 shim is only needed for very old content. Elementor › Settings › Advanced › Load Font Awesome 4 Support: No.', 'pagelean' ),
-				'unset_ok' => true,
+				'option'  => 'elementor_load_fa4_shim',
+				'label'   => __( 'Font Awesome 4 support', 'pagelean' ),
+				'default' => '',
+				'good'    => array( '', 'no' ),
+				'advice'  => __( 'The Font Awesome 4 shim is only needed for very old content. Elementor › Settings › Advanced › Load Font Awesome 4 Support: No.', 'pagelean' ),
 			),
 			array(
-				'option'   => 'elementor_experiment-e_font_icon_svg',
-				'label'    => __( 'Inline Font Icons (SVG)', 'pagelean' ),
-				'good'     => array( 'active' ),
-				'advice'   => __( 'Renders icons as inline SVG instead of loading whole icon fonts. Elementor › Settings › Features.', 'pagelean' ),
-				'unset_ok' => false,
+				'option'     => 'elementor_experiment-e_font_icon_svg',
+				'label'      => __( 'Inline Font Icons (SVG)', 'pagelean' ),
+				'experiment' => 'e_font_icon_svg',
+				'good'       => array( 'active' ),
+				'advice'     => __( 'Renders icons as inline SVG instead of loading whole icon fonts. Elementor › Settings › Features.', 'pagelean' ),
 			),
 			array(
-				'option'   => 'elementor_experiment-e_optimized_markup',
-				'label'    => __( 'Optimized Markup', 'pagelean' ),
-				'good'     => array( 'active' ),
-				'advice'   => __( 'Removes extra wrapper elements and reduces DOM size. Elementor › Settings › Features.', 'pagelean' ),
-				'unset_ok' => false,
+				'option'     => 'elementor_experiment-e_optimized_markup',
+				'label'      => __( 'Optimized Markup', 'pagelean' ),
+				'experiment' => 'e_optimized_markup',
+				'good'       => array( 'active' ),
+				'advice'     => __( 'Removes extra wrapper elements and reduces DOM size. Elementor › Settings › Features.', 'pagelean' ),
 			),
 			array(
-				'option'   => 'elementor_element_cache_ttl',
-				'label'    => __( 'Element caching', 'pagelean' ),
-				'good'     => array( '1', '6', '12', '24', '48', '168', '720' ),
-				'advice'   => __( 'Element caching stores rendered widgets. Elementor › Settings › Performance › Element Caching.', 'pagelean' ),
-				'unset_ok' => false,
+				'option'  => 'elementor_element_cache_ttl',
+				'label'   => __( 'Element caching', 'pagelean' ),
+				'default' => '24',
+				'bad'     => array( 'disable' ),
+				'advice'  => __( 'Element caching stores rendered widgets. Elementor › Settings › Performance › Element Caching.', 'pagelean' ),
 			),
 		);
 
 		$out = array();
 		foreach ( $checks as $check ) {
-			$value = get_option( $check['option'], null );
-			if ( null === $value ) {
-				$status = $check['unset_ok'] ? 'good' : 'unknown';
+			$value     = get_option( $check['option'], null );
+			$value     = null === $value ? null : (string) $value;
+			$effective = $value;
+			if ( ! empty( $check['experiment'] ) ) {
+				$effective = self::experiment_state( $check['experiment'] );
+			} elseif ( null === $value || ( '' === $value && '' !== $check['default'] ) ) {
+				// Elementor falls back to its default when the option is missing or empty.
+				$effective = $check['default'];
+			}
+
+			if ( null === $effective ) {
+				$status = 'unknown';
+			} elseif ( isset( $check['bad'] ) ) {
+				$status = in_array( $effective, $check['bad'], true ) ? 'improve' : 'good';
 			} else {
-				$status = in_array( (string) $value, $check['good'], true ) ? 'good' : 'improve';
+				$status = in_array( $effective, $check['good'], true ) ? 'good' : 'improve';
 			}
 			$out[] = array(
-				'label'  => $check['label'],
-				'option' => $check['option'],
-				'value'  => null === $value ? null : (string) $value,
-				'status' => $status,
-				'advice' => $check['advice'],
+				'label'     => $check['label'],
+				'option'    => $check['option'],
+				'value'     => $value,
+				'effective' => $effective,
+				'status'    => $status,
+				'advice'    => $check['advice'],
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * Real state of an Elementor feature ("experiment"), taking its default into account.
+	 *
+	 * @param string $feature Feature name.
+	 * @return string|null "active", "inactive" or null when it cannot be read.
+	 */
+	public static function experiment_state( $feature ) {
+		if ( ! self::active() ) {
+			return null;
+		}
+		$plugin = \Elementor\Plugin::$instance;
+		if ( ! isset( $plugin->experiments ) || ! is_object( $plugin->experiments ) || ! method_exists( $plugin->experiments, 'is_feature_active' ) ) {
+			return null;
+		}
+		if ( method_exists( $plugin->experiments, 'get_features' ) && null === $plugin->experiments->get_features( $feature ) ) {
+			return null;
+		}
+		return $plugin->experiments->is_feature_active( $feature ) ? 'active' : 'inactive';
 	}
 }

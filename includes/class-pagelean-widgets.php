@@ -22,6 +22,26 @@ class PageLean_Widgets {
 	public static $bypass = false;
 
 	/**
+	 * Internal Elementor widget types that must never be unregistered.
+	 * "common*" hold the Advanced tab controls of every widget: removing
+	 * them makes the editor fail with a fatal error.
+	 *
+	 * @var string[]
+	 */
+	const PROTECTED_WIDGETS = array( 'common', 'common-base', 'common-optimized', 'inner-section' );
+
+	/**
+	 * May this widget type be hidden?
+	 *
+	 * @param string $name Widget type.
+	 * @return bool
+	 */
+	public static function can_hide( $name ) {
+		$name = (string) $name;
+		return '' !== $name && 0 !== strpos( $name, 'common' ) && ! in_array( $name, self::PROTECTED_WIDGETS, true );
+	}
+
+	/**
 	 * Hook in.
 	 */
 	public static function init() {
@@ -45,6 +65,9 @@ class PageLean_Widgets {
 		}
 		$disabled = (array) PageLean_Plugin::get( 'disabled_widgets' );
 		foreach ( $disabled as $name ) {
+			if ( ! self::can_hide( $name ) ) {
+				continue;
+			}
 			if ( method_exists( $manager, 'unregister' ) ) {
 				$manager->unregister( $name );
 			} elseif ( method_exists( $manager, 'unregister_widget_type' ) ) {
@@ -173,7 +196,7 @@ class PageLean_Widgets {
 		}
 		// Disabled widgets are always listed so they can be enabled again.
 		foreach ( $disabled as $name ) {
-			if ( '' !== $name && ! isset( $rows[ $name ] ) ) {
+			if ( self::can_hide( $name ) && ! isset( $rows[ $name ] ) ) {
 				$rows[ $name ] = array(
 					'name'     => $name,
 					'title'    => $name,

@@ -4,7 +4,7 @@ Tags: elementor, speed, performance, unused css, database cleanup
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,10 +117,20 @@ Your server cannot load its own pages (often caused by a firewall, basic auth or
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: Elementor's internal widget types (common, common-base, common-optimized, inner section) can no longer be hidden. Hiding them made the Elementor editor fail to load. Sites that already saved them are fixed automatically.
+* Fix: the Widgets tab lists only widgets that appear in the Elementor panel.
+* Fix: Elementor performance settings now show the value Elementor really uses (its default when nothing is saved), including features such as Inline Font Icons, and all Element Caching durations.
+* Fix: "Pages built with Elementor" no longer counts templates, the site kit and trashed pages.
+* Tested with Elementor 4.4.3.
+
 = 1.0.0 =
 * First release: page speed audit with before/after comparison, unload Elementor where not used, Google Fonts and eicons removal, revision limit, widget usage scanner, database cleanup with restorable backups, WP-CLI commands.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes an Elementor editor crash after hiding Elementor's internal widgets. Update recommended.
 
 = 1.0.0 =
 First release.

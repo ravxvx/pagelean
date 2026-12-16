@@ -2,41 +2,36 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T17:46:08+00:00\n"
-"Project-Id-Version: PageLean – Elementor Speed Optimizer & Cleanup 1.0.0\n"
+"Project-Id-Version: PageLean – Elementor Speed Optimizer & Cleanup 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pagelean\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-16T10:50:10+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pagelean\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: pagelean.php:3
+#: pagelean.php
 #: includes/class-pagelean-admin.php:138
 msgid "PageLean – Elementor Speed Optimizer & Cleanup"
 msgstr ""
 
-#. Plugin URI of the plugin
-#: pagelean.php:4
-msgid "https://smartsite.ie/pagelean/"
-msgstr ""
-
 #. Description of the plugin
-#: pagelean.php:5
+#: pagelean.php
 msgid "Find out what slows down your Elementor pages, unload Elementor CSS & JS where it is not used, disable unused widgets and clean old revisions and leftover data – safely, with backups."
 msgstr ""
 
 #. Author of the plugin
-#: pagelean.php:10
+#: pagelean.php
 msgid "SmartSite.ie"
 msgstr ""
 
 #. Author URI of the plugin
-#: pagelean.php:11
+#: pagelean.php
 msgid "https://smartsite.ie/"
 msgstr ""
 
@@ -111,6 +106,7 @@ msgstr ""
 msgid "Pro %s"
 msgstr ""
 
+#. translators: %s: version.
 #: includes/class-pagelean-admin.php:228
 msgid "Pages built with Elementor"
 msgstr ""
@@ -191,290 +187,294 @@ msgid "Can be improved"
 msgstr ""
 
 #: includes/class-pagelean-admin.php:258
-msgid "Not set (Elementor default)"
+msgid "Unknown"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:262
+#: includes/class-pagelean-admin.php:264
+msgid "(Elementor default)"
+msgstr ""
+
+#: includes/class-pagelean-admin.php:266
 msgid "not set"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:269
+#: includes/class-pagelean-admin.php:277
 msgid "Largest autoloaded Elementor options"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:270
+#: includes/class-pagelean-admin.php:278
 msgid "Option"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:270
-#: includes/class-pagelean-admin.php:445
+#: includes/class-pagelean-admin.php:278
+#: includes/class-pagelean-admin.php:453
 #: assets/admin.js:173
 msgid "Size"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:277
+#: includes/class-pagelean-admin.php:285
 msgid "Next steps"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:278
+#: includes/class-pagelean-admin.php:286
 msgid "Measure your heaviest page"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:279
+#: includes/class-pagelean-admin.php:287
 msgid "Turn on speed settings in test mode, compare, then go live"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:280
+#: includes/class-pagelean-admin.php:288
 msgid "Clean old revisions and leftover data (with backup)"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:300
+#: includes/class-pagelean-admin.php:308
 msgid "PageLean loads the page from your own server and measures what the browser has to download: files, sizes, DOM size, fonts and images. Tick \"compare\" to see the same page with PageLean speed settings applied, even while they are still in test mode."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:302
+#: includes/class-pagelean-admin.php:310
 msgid "Page"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:303
+#: includes/class-pagelean-admin.php:311
 msgid "Home page"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:307
+#: includes/class-pagelean-admin.php:315
 msgid "Other URL…"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:309
+#: includes/class-pagelean-admin.php:317
 msgid "Compare with PageLean speed settings"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:310
+#: includes/class-pagelean-admin.php:318
 msgid "Measure page"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:324
+#: includes/class-pagelean-admin.php:332
 msgid "Mode"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:325
+#: includes/class-pagelean-admin.php:333
 msgid "Test mode"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:325
+#: includes/class-pagelean-admin.php:333
 msgid "only logged-in administrators see the changes. Visitors see the site as before."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:326
+#: includes/class-pagelean-admin.php:334
 msgid "Live"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:326
+#: includes/class-pagelean-admin.php:334
 msgid "everyone gets the faster pages. Clear your page cache after switching."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:328
+#: includes/class-pagelean-admin.php:336
 msgid "Front end"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:329
+#: includes/class-pagelean-admin.php:337
 msgid "Unload Elementor where it is not used"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:329
+#: includes/class-pagelean-admin.php:337
 msgid "Removes all Elementor CSS and JavaScript from posts, pages and archives that are not built with Elementor (for example blog posts written in the block editor). Pages built with Elementor are never touched."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:331
+#: includes/class-pagelean-admin.php:339
 msgid "Your site uses Elementor theme templates (header, footer, archive, single or popup). They need Elementor on every page, so this option is paused automatically."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:333
+#: includes/class-pagelean-admin.php:341
 msgid "Never unload on these post IDs (comma separated)"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:334
+#: includes/class-pagelean-admin.php:342
 msgid "Do not load Google Fonts from Elementor"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:334
+#: includes/class-pagelean-admin.php:342
 msgid "Saves one or more font requests. Text will use your theme fonts or the fallback fonts you set in Elementor."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:335
+#: includes/class-pagelean-admin.php:343
 msgid "Remove the Elementor icon font (eicons) for visitors"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:335
+#: includes/class-pagelean-admin.php:343
 msgid "eicons is mostly used inside the editor. A few widgets (for example some navigation menu toggles or lightbox arrows) use it on the front end – check them in test mode first."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:338
+#: includes/class-pagelean-admin.php:346
 msgid "Database & admin"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:339
+#: includes/class-pagelean-admin.php:347
 msgid "Revisions to keep for Elementor pages"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:339
+#: includes/class-pagelean-admin.php:347
 msgid "0 = WordPress default (unlimited unless set in wp-config.php). Applies to new saves; use Cleanup to remove existing ones."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:340
+#: includes/class-pagelean-admin.php:348
 msgid "Hide the \"Elementor Overview\" dashboard widget"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:340
+#: includes/class-pagelean-admin.php:348
 msgid "It loads news from Elementor on every dashboard visit."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:343
+#: includes/class-pagelean-admin.php:351
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:366
+#: includes/class-pagelean-admin.php:374
 msgid "Scan your Elementor content to see which widgets are actually used. Widgets that are used nowhere can be hidden from the editor, which makes the editor load faster and keeps the panel tidy. Pages on the front end always render exactly as before."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:367
+#: includes/class-pagelean-admin.php:375
 msgid "Scan widget usage"
 msgstr ""
 
 #. translators: 1: number of documents, 2: date.
-#: includes/class-pagelean-admin.php:370
+#: includes/class-pagelean-admin.php:378
 #, php-format
 msgid "Last scan: %1$s documents, %2$s."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:372
+#: includes/class-pagelean-admin.php:380
 msgid "Not scanned yet."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:377
+#: includes/class-pagelean-admin.php:385
 msgid "No widgets found. Is Elementor active?"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:385
+#: includes/class-pagelean-admin.php:393
 msgid "Hide in editor"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:385
+#: includes/class-pagelean-admin.php:393
 msgid "Widget"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:385
+#: includes/class-pagelean-admin.php:393
 msgid "Times used"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:385
+#: includes/class-pagelean-admin.php:393
 msgid "Used on"
 msgstr ""
 
 #. translators: %s: widget title.
-#: includes/class-pagelean-admin.php:390
+#: includes/class-pagelean-admin.php:398
 #, php-format
 msgid "Hide %s in the editor"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:392
+#: includes/class-pagelean-admin.php:400
 msgid "in use"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:396
+#: includes/class-pagelean-admin.php:404
 msgid "used in content but not registered – its plugin may be inactive"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:407
+#: includes/class-pagelean-admin.php:415
 msgid "Save widget settings"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:419
+#: includes/class-pagelean-admin.php:427
 msgid "Counts below are a dry run – nothing has been deleted yet. Every deleting task first saves what it removes to a PageLean backup that you can restore with one click (see Backups). We still recommend a full site backup before any cleanup."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:420
+#: includes/class-pagelean-admin.php:428
 msgid "Keep the newest revisions per page"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:420
+#: includes/class-pagelean-admin.php:428
 msgid "Recount"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:421
+#: includes/class-pagelean-admin.php:429
 msgid "I understand that deleting tasks remove data from the database and I have a backup."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:423
+#: includes/class-pagelean-admin.php:431
 msgid "Task"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:423
+#: includes/class-pagelean-admin.php:431
 msgid "Found"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:423
+#: includes/class-pagelean-admin.php:431
 msgid "Action"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:429
+#: includes/class-pagelean-admin.php:437
 msgid "Back up & clean"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:429
+#: includes/class-pagelean-admin.php:437
 msgid "Run"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:440
+#: includes/class-pagelean-admin.php:448
 msgid "Everything a cleanup deletes is stored here. Restore puts posts and data back with their original IDs (items whose ID is already taken are skipped, never overwritten). Delete backups you no longer need – they take space in your database."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:442
+#: includes/class-pagelean-admin.php:450
 msgid "No backups yet."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:445
+#: includes/class-pagelean-admin.php:453
 msgid "Backup"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:445
+#: includes/class-pagelean-admin.php:453
 msgid "Created"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:445
+#: includes/class-pagelean-admin.php:453
 msgid "Items"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:445
+#: includes/class-pagelean-admin.php:453
 msgid "Actions"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:458
+#: includes/class-pagelean-admin.php:466
 msgid "Restore this backup?"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:458
+#: includes/class-pagelean-admin.php:466
 msgid "Restore"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:459
+#: includes/class-pagelean-admin.php:467
 msgid "Download"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:460
+#: includes/class-pagelean-admin.php:468
 msgid "Delete this backup permanently?"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:460
+#: includes/class-pagelean-admin.php:468
 msgid "Delete"
 msgstr ""
 
-#: includes/class-pagelean-admin.php:471
-#: includes/class-pagelean-admin.php:486
-#: includes/class-pagelean-admin.php:516
+#: includes/class-pagelean-admin.php:479
+#: includes/class-pagelean-admin.php:494
+#: includes/class-pagelean-admin.php:524
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-pagelean-admin.php:564
+#: includes/class-pagelean-admin.php:572
 msgid "Please confirm that you have a backup first."
 msgstr ""
 
@@ -620,67 +620,67 @@ msgstr ""
 msgid "Elementor is not active, so its cache cannot be regenerated."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:157
+#: includes/class-pagelean-elementor.php:163
 msgid "CSS print method"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:159
+#: includes/class-pagelean-elementor.php:166
 msgid "External files can be cached by the browser. Elementor › Settings › Performance › CSS Print Method: External File."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:164
+#: includes/class-pagelean-elementor.php:170
 msgid "Google Fonts"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:166
+#: includes/class-pagelean-elementor.php:173
 msgid "If your theme already provides fonts, turn off Google Fonts in Elementor › Settings › Advanced (or use the PageLean option)."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:171
+#: includes/class-pagelean-elementor.php:177
 msgid "Google Fonts display"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:173
+#: includes/class-pagelean-elementor.php:180
 msgid "Use \"swap\" so text is visible while fonts load. Elementor › Settings › Advanced › Google Fonts Load."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:178
+#: includes/class-pagelean-elementor.php:184
 msgid "Load Google Fonts locally"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:180
+#: includes/class-pagelean-elementor.php:187
 msgid "Serving fonts from your own domain avoids an extra connection. Elementor › Settings › Performance › Load Google Fonts Locally."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:185
+#: includes/class-pagelean-elementor.php:191
 msgid "Font Awesome 4 support"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:187
+#: includes/class-pagelean-elementor.php:194
 msgid "The Font Awesome 4 shim is only needed for very old content. Elementor › Settings › Advanced › Load Font Awesome 4 Support: No."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:192
+#: includes/class-pagelean-elementor.php:198
 msgid "Inline Font Icons (SVG)"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:194
+#: includes/class-pagelean-elementor.php:201
 msgid "Renders icons as inline SVG instead of loading whole icon fonts. Elementor › Settings › Features."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:199
+#: includes/class-pagelean-elementor.php:205
 msgid "Optimized Markup"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:201
+#: includes/class-pagelean-elementor.php:208
 msgid "Removes extra wrapper elements and reduces DOM size. Elementor › Settings › Features."
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:206
+#: includes/class-pagelean-elementor.php:212
 msgid "Element caching"
 msgstr ""
 
-#: includes/class-pagelean-elementor.php:208
+#: includes/class-pagelean-elementor.php:215
 msgid "Element caching stores rendered widgets. Elementor › Settings › Performance › Element Caching."
 msgstr ""
 

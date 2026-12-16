@@ -78,7 +78,7 @@ class PageLean_Plugin {
 			$clean['revisions_limit'] = max( 0, min( 100, absint( $input['revisions_limit'] ) ) );
 		}
 		if ( isset( $input['disabled_widgets'] ) ) {
-			$clean['disabled_widgets'] = array_values( array_unique( array_filter( array_map( 'sanitize_key', (array) $input['disabled_widgets'] ) ) ) );
+			$clean['disabled_widgets'] = array_values( array_unique( array_filter( array_map( 'sanitize_key', (array) $input['disabled_widgets'] ), array( 'PageLean_Widgets', 'can_hide' ) ) ) );
 		}
 		if ( isset( $input['exclude_ids'] ) ) {
 			$ids                  = is_array( $input['exclude_ids'] ) ? $input['exclude_ids'] : preg_split( '/[\s,]+/', (string) $input['exclude_ids'] );
