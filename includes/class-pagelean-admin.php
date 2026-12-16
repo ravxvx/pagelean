@@ -255,11 +255,19 @@ class PageLean_Admin {
 		$labels = array(
 			'good'    => __( 'Good', 'pagelean' ),
 			'improve' => __( 'Can be improved', 'pagelean' ),
-			'unknown' => __( 'Not set (Elementor default)', 'pagelean' ),
+			'unknown' => __( 'Unknown', 'pagelean' ),
 		);
 		foreach ( $s['settings'] as $row ) {
 			echo '<tr><td>' . esc_html( $row['label'] ) . '<br><code>' . esc_html( $row['option'] ) . '</code></td>';
-			echo '<td>' . ( null === $row['value'] ? '<em>' . esc_html__( 'not set', 'pagelean' ) . '</em>' : '<code>' . esc_html( '' === $row['value'] ? '""' : $row['value'] ) . '</code>' ) . '</td>';
+			$effective = isset( $row['effective'] ) ? $row['effective'] : null;
+			if ( null !== $effective && $effective !== $row['value'] ) {
+				$current = '<code>' . esc_html( '' === $effective ? '""' : $effective ) . '</code> <em>' . esc_html__( '(Elementor default)', 'pagelean' ) . '</em>';
+			} elseif ( null === $row['value'] ) {
+				$current = '<em>' . esc_html__( 'not set', 'pagelean' ) . '</em>';
+			} else {
+				$current = '<code>' . esc_html( '' === $row['value'] ? '""' : $row['value'] ) . '</code>';
+			}
+			echo '<td>' . wp_kses( $current, array( 'code' => array(), 'em' => array() ) ) . '</td>';
 			echo '<td><span class="pagelean-badge is-' . esc_attr( $row['status'] ) . '">' . esc_html( $labels[ $row['status'] ] ) . '</span></td>';
 			echo '<td>' . esc_html( $row['advice'] ) . '</td></tr>';
 		}

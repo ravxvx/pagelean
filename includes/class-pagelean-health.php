@@ -25,12 +25,14 @@ class PageLean_Health {
 
 		$stats['elementor_posts'] = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				'SELECT COUNT(DISTINCT m.post_id) FROM %i m INNER JOIN %i p ON p.ID = m.post_id WHERE m.meta_key = %s AND m.meta_value = %s AND p.post_type <> %s',
+				'SELECT COUNT(DISTINCT m.post_id) FROM %i m INNER JOIN %i p ON p.ID = m.post_id WHERE m.meta_key = %s AND m.meta_value = %s AND p.post_type NOT IN (%s, %s) AND p.post_status <> %s',
 				$wpdb->postmeta,
 				$wpdb->posts,
 				'_elementor_edit_mode',
 				'builder',
-				'revision'
+				'revision',
+				'elementor_library',
+				'trash'
 			)
 		);
 
